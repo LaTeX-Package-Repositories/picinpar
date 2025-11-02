@@ -1,6 +1,6 @@
 \typeout{%
-Pictures in Paragraphs. Version 1.3, November 22, 2022}
-% This is picinpar.sty version 1.3 as of November 22, 2022
+Pictures in Paragraphs. Version 1.3a, November 2, 2025}
+% This is picinpar.sty version 1.3a as of November 2, 2025
 % Macros for making windows with LaTeX
 %
 % By Friedhelm Sowa, Heinrich-Heine-University D\"usseldorf,
@@ -8,7 +8,9 @@ Pictures in Paragraphs. Version 1.3, November 22, 2022}
 %                    In case of emergency try to get the email adress
 %                    after having checked the input :-)
 %                    Okay, for those who are too lazy:
-%                          sowa@uni-duesseldorf.de
+%                    sowa@uni-duesseldorf.de
+% Updated at https://github.com/LaTeX-Package-Repositories/picinpar/issues
+%
 % Distributed under the terms of the GNU General Public License.
 % This program is free software; you can redistribute it and/or
 % modify it under the terms of the GNU General Public License as
@@ -56,6 +58,8 @@ Pictures in Paragraphs. Version 1.3, November 22, 2022}
 %
 %      
 %      Changed by Stefan Blochwitz, stefan.blochwitz@bundesbank.de
+%
+% 1.3a  Update to end vertical mode with \endgraf for LaTeX2e 2025-11-01
 %
 %                       Here we go
 %
@@ -309,6 +313,7 @@ Pictures in Paragraphs. Version 1.3, November 22, 2022}
 %
 \def\endwindow{%
     \global\tcd=\tcdsav
+    \endgraf % ensure vertical mode ends, even if \partokencontext is set
     \egroup\vskip\parskip\parshape=0 % reset parshape; end \box\rawtext
     \vbadness=10000
     \splittopskip=0pt
